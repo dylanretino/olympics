@@ -1,0 +1,375 @@
+---
+title: The Evolution of Female Representation and Country Success in Olympic Sports
+subtitle: Breaking Barriers Over Time
+author: Dank Clapback <br> Arya, Dylan, Jolene, and Rachel
+date: 3/6/25
+format: 
+  revealjs:
+    theme: solarized
+execute:
+  fig-width: 7
+  fig-asp: 0.618
+  fig-retina: 2
+  dpi: 150
+  fig-align: center
+  out-width: 80%
+  echo: false
+  warning: false
+---
+
+``` {r}
+library(tidyverse)
+library(lubridate)
+library(ggplot2)
+```
+
+---
+
+## Objective 1
+
+To evaluate the evolution of gender representation in the Olympics over Time by answering: 
+
+**How has the representation of male and female athletes in various olympic sports changed over time, specifically what factors and key milestones have influenced shifts in gender diversity across different sports and events?**
+
+---
+
+## Gender Representation Over Time
+
+:::: {.columns}
+
+::: {.column width="70%"}
+``` {r}
+olympic_data <- read_csv("data/athlete_events.csv")
+
+events <- c("Athletics", "Swimming", "Weightlifting", "Gymnastics", "Wrestling", "Football", "Judo", "Rowing", "Cycling")
+
+filtered_olympic_data <- olympic_data %>%
+  filter(Sport %in% events, Season == "Summer") %>%
+  select(Name, Sex, Year, Sport, Event) %>%
+  distinct(Name, Sex, Year, Sport) %>%
+  drop_na() %>%
+  arrange(Year, Sport)
+
+#filtered_olympic_data
+
+highlight_periods <- data.frame(
+  xmin = c(1930, 1954, 1980),  # Start of events (the great depression, first boycott, Title IX)
+  xmax = c(1934, 1958, 1996),  # End of events
+  ymin = -Inf,
+  ymax = Inf
+)
+
+#First Graph: Overall Gender Trends
+gender_percentage <- filtered_olympic_data %>%
+  group_by(Sex, Year, Sport) %>%
+  summarise(gender_count = n(), .groups = "drop") %>%
+  pivot_wider(names_from = Sex, values_from = gender_count, values_fill = list(gender_count = 0)) %>%
+  #Takes values from 'Sex' column and makes them new columns, use the values from gender_count, and fills in any missing values with 0 
+  mutate(
+         total_count = M + F,
+         female_percentage = (F / total_count) * 100,
+         male_percentage = (M / total_count) * 100
+        ) %>%
+  arrange(Year, Sport)
+
+#gender_percentage
+
+gender_trendlines <- gender_percentage %>%
+  group_by(Year) %>%
+  summarise(
+    total_f = sum(F),
+    total_m = sum(M))
+
+#Plot Code 
+ggplot(gender_trendlines, aes(x = Year)) +
+  geom_line(aes(y = total_f, color = "Female"), size = 1) +
+  geom_line(aes(y = total_m, color = "Male"), size = 1) +
+  scale_color_manual(values = c("Female" = "pink", "Male" = "blue")) +
+  geom_rect(
+    data = highlight_periods,
+    aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+    fill = "gray80",
+    alpha = 0.5,
+    inherit.aes = FALSE
+  ) +
+  scale_x_continuous(breaks = seq(1896, 2016, by = 8)) +
+  annotate("text", x = 1920, y = max(gender_trendlines$total_m) * 0.9, 
+           label = "Great Depression", size = 3) +
+  annotate("text", x = 1948, y = max(gender_trendlines$total_m) * 0.85, 
+           label = "First Boycott", size = 3) +
+  annotate("text", x = 1988, y = max(gender_trendlines$total_f) * 0.5, 
+           label = "New sports for women introduced", size = 3) +
+  labs(
+    title = "Gender Representation over every Summer Olympics",
+    x = "Year",
+    y = "Total Athletes",
+    color = "Gender"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "top")
+
+```
+:::
+
+::: {.column width="30%"}
+
+<section>
+  <h2 style="font-size: 30px;">Key Takeaways:</h2>
+  <ul style="font-size: 20px;">
+    <li>Male representation has always been higher</li>
+    <li>Women started participating in the late 1920s</li>
+    <li>1984: Major jump in participation, driven by global movements for women’s rights and Title IX in the U.S.</li>
+    <li>2012: First time every participating country included female athletes</li>
+  </ul>
+  <h2 style="font-size: 30px;">Insight:</h2>
+  <p style="font-size: 22px;">Despite progress, representation disparities remain across different sports.</p>
+</section>
+:::
+
+::::
+---
+
+## Female Representation in Individual vs Team Sports
+:::: {.columns}
+
+::: {.column width="70%"}
+
+``` {r}
+# Categorize sports into Individual vs. Team
+filtered_olympic_data <- filtered_olympic_data %>%
+  mutate(Sport_Type = ifelse(Sport %in% c("Football", "Rowing"), "Team Sports", "Individual Sports"))
+
+# Calculate gender ratios over time for each category
+gender_sport_type <- filtered_olympic_data %>%
+  group_by(Year, Sport_Type, Sex) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  pivot_wider(names_from = Sex, values_from = count, values_fill = list(count = 0)) %>%
+  mutate(
+    total_count = M + F,
+    female_percentage = (F / total_count) * 100
+  )
+
+# Plot the trend of female representation in Individual vs. Team Sports with shading
+ggplot(gender_sport_type, aes(x = Year, y = female_percentage, color = Sport_Type, group = Sport_Type)) +
+  geom_ribbon(aes(ymin = 0, ymax = female_percentage, fill = Sport_Type), alpha = 0.2) +  # Shading
+  geom_line(size = 1) +
+  geom_point(size = 2) +
+  geom_text(data = gender_sport_type %>% filter(Year %in% c(1928, 1984, 2012)), 
+            aes(label = paste0(round(female_percentage, 1), "%")), 
+            vjust = -0.5, size = 3.5, fontface = "bold") +
+  scale_color_manual(values = c("Team Sports" = "purple", "Individual Sports" = "orange")) +
+  scale_fill_manual(values = c("Team Sports" = "purple", "Individual Sports" = "orange")) +  # Fill colors
+  scale_x_continuous(breaks = seq(1896, 2016, by = 8)) +
+  labs(
+    title = "Evolution of Female Representation in Individual vs. Team Sports",
+    x = "Year",
+    y = "Female Athlete Percentage (%)",
+    color = "Sport Type",
+    fill = "Sport Type" 
+  ) +
+  theme_minimal() +
+  theme(legend.position = "top")
+
+```
+:::
+
+::: {.column width="30%"}
+
+<section>
+  <h2 style="font-size: 30px;">Key Takeaways:</h2>
+  <ul style="font-size: 20px;">
+    <li>Early 1900s: Women competed mostly in individual sports like Swimming and Athletics</li>
+    <li>Team sports faced greater resistance due to societal norms around physicality</li>
+    <li>1980s-1990s: Increased female inclusion in team sports, especially with the addition of Women’s Football & Wrestling</li>
+    <li>2012-2016: Female participation in team sports approaches parity in some events</li>
+  </ul>
+  <h2 style="font-size: 30px;">Insight:</h2>
+  <p style="font-size: 22px;">The shift in team sports inclusion highlights the role of policy changes </p>
+</section>
+
+:::
+
+::::
+
+---
+
+## Conclusion: Future Challenges and Opportunities
+
+Continued efforts needed for full gender parity in all Olympic events.
+
+Focus on equal funding, visibility, and access for female athletes in traditionally male-dominated sports.
+
+
+---
+
+## Objective 2
+
+To understand the relationship between a country's medal efficiency and resource availability by answering: 
+
+**Does a country’s economic wealth (GDP per capita) influence its Olympic medal efficiency (percentage of athletes who win medals)?**
+
+---
+
+## Total Olympic Medals by Country
+
+:::: {.columns}
+
+::: {.column width="70%"}
+``` {r}
+
+selected_countries <- c("USA", "URS", "GER", "FRA", "CHN", "ITA", "AUS", "HUN", "SWE", "JPN")
+
+medal_data <- olympic_data |>
+  filter(NOC %in% selected_countries & !is.na(Medal)) |>
+  group_by(NOC, Medal) |>
+  summarise(count = n(), .groups = "drop")
+
+total_medals_per_country <- medal_data |>
+  group_by(NOC) |>
+  summarise(total_medals = sum(count)) 
+  # arrange(desc(total_medals))
+
+medal_data <- medal_data |>
+  left_join(total_medals_per_country, by = "NOC")
+
+medal_data$Medal <- factor(medal_data$Medal, levels = c("Gold", "Silver", "Bronze"))
+
+medal_colors <- c( "Bronze" = "#CD7F32", "Silver" = "#C0C0C0", "Gold" = "#FFD700")
+
+ggplot(medal_data, aes(x =
+                         reorder(NOC, total_medals), y = count, fill = Medal)) +
+  geom_bar(stat = "identity", position = "stack") +
+  scale_fill_manual(
+    values = medal_colors, 
+    breaks = c("Bronze", "Silver", "Gold")
+    ) + 
+  geom_text(
+    data = medal_data, 
+    aes(x = NOC, y = total_medals, label = total_medals),
+    hjust = -0.2,
+    size = 3
+  ) +
+  coord_flip() +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.2))) +
+  labs(
+    title = "Total Olympic Medals by Country",
+    x = "Country",
+    y = "Total Medals",
+    fill = "Medal Type"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(size = 12),
+    axis.text.x = element_text(size = 10),
+    plot.title = element_text(size = 14),
+    legend.position = "top",
+    axis.line.y = element_line(size = 0.8, color = "black"),
+    panel.grid.major.y = element_line(linetype = "dotted"),
+    panel.grid.major.x = element_line(linetype = "dotted"),
+  ) 
+
+
+```
+:::
+
+::: {.column width="30%"}
+
+<section>
+  <h2 style="font-size: 30px;">Key Takeaways:</h2>
+  <ul style="font-size: 20px;">
+    <li>The United States has by far the most total medals and gold medals</li>
+    <li>The USR ranks second despite only competing from 1952-1988</li>
+    <li>European countries (GER, FRA, ITA, SWE) excel with a balanced medal distribution.</li>
+    <li>Despite joining in the 1980s, China has more golds than Australia, despite AUS’s higher total medals.</li>
+  </ul>
+  <h2 style="font-size: 30px;">Insight:</h2>
+  <p style="font-size: 22px;"> The graph visualizes global Olympic dominance through each nation’s historical medal success</p>
+</section>
+
+:::
+
+::::
+---
+
+## Comparing Medal Efficiency and GDP per Capita
+:::: {.columns}
+
+::: {.column width="70%"}
+``` {r}
+# Tibble of GDP per capita by countries chosen
+gdp_per_capita_data <- tibble(
+  NOC = c("USA", "URS", "GER", "FRA", "CHN", "ITA", "AUS", "HUN", "SWE", "JPN"),
+  GDP_per_capita = c(69000, 12000, 55000, 45000, 12000, 40000, 53000, 18000, 56000, 42000) 
+)
+
+# Medal data for efficiency analysis
+filtered_medal_data <- olympic_data %>%
+  filter(NOC %in% selected_countries, Season == "Summer") %>%
+  group_by(NOC) %>%
+  summarise(
+    athletes = n_distinct(Name),
+    medalists = n_distinct(Name[!is.na(Medal)]),
+    total_medals = sum(!is.na(Medal)),
+    medal_percentage = (medalists / athletes) * 100,
+    .groups = "drop"
+  ) %>%
+  arrange(desc(medal_percentage))
+
+# Merge GDP per capita data with medal efficiency
+investment_analysis <- filtered_medal_data %>%
+  left_join(gdp_per_capita_data, by = "NOC") %>%
+  mutate(
+    medals_per_capita = total_medals / GDP_per_capita
+  ) %>%
+  arrange(desc(medals_per_capita))
+
+# Visualization: Medal Efficiency vs. GDP per Capita with larger dots
+ggplot(investment_analysis, aes(x = GDP_per_capita, y = medal_percentage, label = NOC)) +
+  geom_point(aes(size = medals_per_capita, color = NOC), alpha = 0.7) +
+  geom_text(vjust = -1) +
+  scale_color_manual(values = rainbow(length(unique(investment_analysis$NOC)))) +
+  scale_size_continuous(range = c(5, 20)) + 
+  scale_y_continuous(expand = c(0, 10)) +
+  labs(
+    title = "Medal Efficiency vs. GDP per Capita",
+    x = "GDP per Capita (USD, Log Scale)",
+    y = "Medalists as % of Athletes",
+    size = "Medals per Capita",
+    color = "Country"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(size = 12, face = "bold"),
+    axis.text.x = element_text(size = 10, face = "bold"),
+    plot.title = element_text(size = 14, face = "bold"),
+    legend.position = "none",
+    panel.grid.minor = element_blank()
+  )
+```
+:::
+
+::: {.column width="30%"}
+
+<section>
+  <h2 style="font-size: 30px;">Key Takeaways:</h2>
+  <ul style="font-size: 20px;">
+    <li>Parabolic trend between GDP per capita and medal efficient rate</li>
+    <li>Upward trend when looking exclusively at first world countries</li>
+    <li>Early government sports programs and financial incentives play a key role in Olympic success</li>
+    <li>Medals per capita help to contextualize the prior graph</li>
+  </ul>
+  <h2 style="font-size: 30px;">Insight:</h2>
+  <p style="font-size: 22px;">Factors beyond a country's wealth influence their success in the Olympics</p>
+</section>
+
+:::
+
+::::
+
+---
+
+## Conclusion: Takeaways and Future Opportunities 
+
+Countries with greater resources (GDP) tend to perform well in considering the absolute number of medals, but efficiency (medals per athlete) varies widely.
+
+Economic power isn’t the only determinant of Olympic success—state investment in sports and training can lead to impressive results.

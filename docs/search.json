@@ -1,0 +1,123 @@
+[
+  {
+    "objectID": "proposal.html",
+    "href": "proposal.html",
+    "title": "Project proposal",
+    "section": "",
+<<<<<<< HEAD
+    "text": "library(tidyverse)\nathlete_data &lt;- read_csv(\"data/athlete_events.csv\")\n\nnum_rows = nrow(athlete_data)\nnum_cols = ncol(athlete_data)\nhead(athlete_data)\n\n# A tibble: 6 × 15\n     ID Name      Sex     Age Height Weight Team  NOC   Games  Year Season City \n  &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;\n1     1 A Dijiang M        24    180     80 China CHN   1992…  1992 Summer Barc…\n2     2 A Lamusi  M        23    170     60 China CHN   2012…  2012 Summer Lond…\n3     3 Gunnar N… M        24     NA     NA Denm… DEN   1920…  1920 Summer Antw…\n4     4 Edgar Li… M        34     NA     NA Denm… DEN   1900…  1900 Summer Paris\n5     5 Christin… F        21    185     82 Neth… NED   1988…  1988 Winter Calg…\n6     5 Christin… F        21    185     82 Neth… NED   1988…  1988 Winter Calg…\n# ℹ 3 more variables: Sport &lt;chr&gt;, Event &lt;chr&gt;, Medal &lt;chr&gt;\nThe data set we chose is from RGriffin Kaggle data set and contains information about the past 120 years of Olympic history, starting from the Olympics Athens Games in 1896 to the 2016 Rio Olympics. Basic bio data of each athlete is provided in categories such as the athlete’s name, weight, height, and more. The data set has 271,116 rows and 15 columns. The categories that are numeric such as the year, age, height, weight, and ID are stored in a numeric type while the categorical variables such as city, sport, and more are stored in a character type."
+=======
+    "text": "library(tidyverse)\nathlete_data &lt;- read_csv(\"data/athlete_events.csv\")\n\nnum_rows = nrow(athlete_data)\nnum_cols = ncol(athlete_data)\nglimpse(athlete_data)\n\nRows: 271,116\nColumns: 15\n$ ID     &lt;dbl&gt; 1, 2, 3, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, …\n$ Name   &lt;chr&gt; \"A Dijiang\", \"A Lamusi\", \"Gunnar Nielsen Aaby\", \"Edgar Lindenau…\n$ Sex    &lt;chr&gt; \"M\", \"M\", \"M\", \"M\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"M\", \"M\", \"M\"…\n$ Age    &lt;dbl&gt; 24, 23, 24, 34, 21, 21, 25, 25, 27, 27, 31, 31, 31, 31, 33, 33,…\n$ Height &lt;dbl&gt; 180, 170, NA, NA, 185, 185, 185, 185, 185, 185, 188, 188, 188, …\n$ Weight &lt;dbl&gt; 80, 60, NA, NA, 82, 82, 82, 82, 82, 82, 75, 75, 75, 75, 75, 75,…\n$ Team   &lt;chr&gt; \"China\", \"China\", \"Denmark\", \"Denmark/Sweden\", \"Netherlands\", \"…\n$ NOC    &lt;chr&gt; \"CHN\", \"CHN\", \"DEN\", \"DEN\", \"NED\", \"NED\", \"NED\", \"NED\", \"NED\", …\n$ Games  &lt;chr&gt; \"1992 Summer\", \"2012 Summer\", \"1920 Summer\", \"1900 Summer\", \"19…\n$ Year   &lt;dbl&gt; 1992, 2012, 1920, 1900, 1988, 1988, 1992, 1992, 1994, 1994, 199…\n$ Season &lt;chr&gt; \"Summer\", \"Summer\", \"Summer\", \"Summer\", \"Winter\", \"Winter\", \"Wi…\n$ City   &lt;chr&gt; \"Barcelona\", \"London\", \"Antwerpen\", \"Paris\", \"Calgary\", \"Calgar…\n$ Sport  &lt;chr&gt; \"Basketball\", \"Judo\", \"Football\", \"Tug-Of-War\", \"Speed Skating\"…\n$ Event  &lt;chr&gt; \"Basketball Men's Basketball\", \"Judo Men's Extra-Lightweight\", …\n$ Medal  &lt;chr&gt; NA, NA, NA, \"Gold\", NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA,…"
+>>>>>>> 889af42a2938571882055352b295551bf2b6caef
+  },
+  {
+    "objectID": "proposal.html#dataset",
+    "href": "proposal.html#dataset",
+    "title": "Project proposal",
+    "section": "Dataset",
+<<<<<<< HEAD
+    "text": "Dataset\nA brief description of your dataset including its provenance, dimensions, etc. as well as the reason why you chose this dataset.\nMake sure to load the data and use inline code for some of this information.\nIn regard to why we chose this dataset, we were largely influenced by the excitement following the Superbowl as well as the general buzz that comes with any major sporting event, especially the Olympics. Having all been huge fans of both the summer and winter Olympics, we felt that it would be interesting to take a deeper dive into various questions we’ve had about the athletes, their performance, and various facets of representation. It was also helpful that the dataset included a wide range of information, including all the athletes’ heights, weights, events, years, and medals. The fact that it covers 120 years of information was also a contributing factor to our decision as we would be able to easily survey long-term trends and even note differences between different decades and time periods. Ultimately, we felt that the data set not only connected well with our interests, it was also fairly diversified and would allow us to answer questions that we would love to learn more about."
+=======
+    "text": "Dataset\nA brief description of your dataset including its provenance, dimensions, etc. as well as the reason why you chose this dataset.\nMake sure to load the data and use inline code for some of this information.\nThe data set we chose is from RGriffin Kaggle data set and contains information about the past 120 years of Olympic history, starting from the Olympics Athens Games in 1896 to the 2016 Rio Olympics. Basic bio data of each athlete is provided in categories such as the athlete’s name, weight, height, and more. The dataset contains 271116 rows and 15 columns, with numerical variables (e.g., year, age, height, weight, ID) and categorical variables (e.g., city, sport, medal type). But certain athletes may be missing information on height, weight, or medal status. This could be due to historical record-keeping data practices because height and weight data were not always recorded in earlier Olympic Games leading to these gaps in the data set.\nIn regard to why we chose this dataset, we were largely influenced by the excitement following the Superbowl as well as the general buzz that comes with any major sporting event, especially the Olympics. Having all been huge fans of both the summer and winter Olympics, we felt that it would be interesting to take a deeper dive into various questions we’ve had about the athletes, their performance, and various facets of representation. It was also helpful that the data set included a wide range of information, including all the athletes’ heights, weights, events, years, and medals. The fact that it covers 120 years of information was also a contributing factor to our decision as we would be able to easily survey long-term trends and even note differences between different decades and time periods. Ultimately, we felt that the data set not only connected well with our interests, it was also fairly diversified and would allow us to answer questions that we would love to learn more about."
+>>>>>>> 889af42a2938571882055352b295551bf2b6caef
+  },
+  {
+    "objectID": "proposal.html#questions",
+    "href": "proposal.html#questions",
+    "title": "Project proposal",
+    "section": "Questions",
+<<<<<<< HEAD
+    "text": "Questions\nThe two questions you want to answer.\nQuestion 1: How has the representation of male and female athletes in various olympic sports changed over time, specifically what factors and key milestones have influenced shifts in gender diversity across different sports and events?\n\nQuestion 2: What is the relationship between an athlete’s country of origin and their likelihood of winning a medal in the Summer and Winter Olympics, considering factors such as historical dominance, investment in sports, and climate conditions?"
+=======
+    "text": "Questions\nThe two questions you want to answer.\nQuestion 1: How has the representation of male and female athletes in various olympic sports changed over time, specifically what factors and key milestones have influenced shifts in gender diversity across different sports and events?\n\nQuestion 2: What is the relationship between an athlete’s country of origin and their likelihood of winning a medal in the Summer and Winter Olympics, considering factors such as historical dominance, investment in sports, and climate conditions?\nBased on our feedback, we did not want to relate our questions too closely because we did not want too much of an overlap in variables. We reread the instructions, and want to keep our questions distinct, so that we could tell two different stories through our visualizations."
+>>>>>>> 889af42a2938571882055352b295551bf2b6caef
+  },
+  {
+    "objectID": "proposal.html#analysis-plan",
+    "href": "proposal.html#analysis-plan",
+    "title": "Project proposal",
+    "section": "Analysis plan",
+<<<<<<< HEAD
+    "text": "Analysis plan\nA plan for answering each of the questions including the variables involved, variables to be created (if any), external data to be merged in (if any).\nFor Question 1, our plan is to analyze the representation of male and female athletes over time, and determine if there were any factors and key milestones that could have affected any shifts in gender diversity. We plan on doing this by looking at the Sex, Year, Sport, and Event variables to examine any trends in gender representation. We also have considered creating variables that give the percentage of either men or women for each olympic games and each sport, as this will help us determine representation over all of the olympic games. We have also thought about creating a variable that identifies any policy changes or major events that could have affected gender representation.\n\nFor Question 2, our plan is to examine any relationship between an athlete’s country and their likelihood of winning a medal. To do this, we are going to utilize the NOC (National Olympic Country), Medal, and Season variables from the olympic dataset. Potential variables that we have discussed creating is a medal rate per country, which will help determine the percentage of athletes who are successful per each country. Additionally, we have thought of a variable that identifies which sports a country consistently performs well in."
+=======
+    "text": "Analysis plan\nA plan for answering each of the questions including the variables involved, variables to be created (if any), external data to be merged in (if any).\nThe sports we will be analyzing for our project are: Athletics (Track & Field) Swimming Weightlifting Gymnastics Wrestling Soccer (Football) Basketball Judo Rowing Cycling\nWe selected these sports because they represent a diverse mix of individual and team events, require varying levels of infrastructure and investment, and have shown strong regional dominance, allowing for meaningful comparisons of how different countries succeed in Olympic competition. These sports also offer insights into gender diversity trends, as they have experienced varying timelines of women’s inclusion, from early adoption to recent expansion. By analyzing them, we can examine how policies, cultural attitudes, and structural barriers have shaped gender representation over time. We chose to focus solely on Summer Olympic sports, as the Winter Olympics tend to be less globally diverse, with athletes from warmer climates and less developed nations facing significant barriers to participation due to limited access to training and equipment.\nFor Question 1, we plan to answer our question through analyzing trends in male and female participation in Summer Olympics across all sports and all years. We plan on extracting the Sex, Year, Sport, and Event variables from the dataset to help us reach a conclusion to our research question. In order to gain more insight into our research question, we plan on quantifying gender diversity. This requires us to properly sort and filter out unnecessary data that we may not need, such as height, weight, city, and potentially other variables from the dataset. Additionally, we will have to go through the data and check for any possible discrepancies, and remove any incomplete entries if they exist. We will also need to calculate the percentage of male and female athletes for every Olympic games and for each sport which helps us analyze trends over time. To determine the key factors influencing gender diversity shifts, we will track changes in participation percentages and correlate them with external factors such as Olympic policy changes, the introduction of new women’s events, and country-specific social movements. We will analyze whether these factors coincide with significant shifts in gender diversity and assess which had the greatest impact. We are also considering evaluating key milestones that could have influenced gender diversity, specifically how it has impacted the Olympic games. This could be events such as Olympic policy changes, introduction of new women’s events, and potentially other movements that are country specific that have impacted the world as a whole. This will be largely focused in our discussion and analysis as a point of support. To visualize our answer to this research question, we are deciding between a line chart or a stacked bar graph to easily show the change in representation over the years.\nFor Question 2, our plan is to examine any relationship between an athlete’s country and their likelihood of winning a medal. To do this, we are going to utilize the NOC (National Olympic Country), Medal, and Season variables from the olympic dataset. Potential variables that we have discussed creating is a medal rate per country, which will help determine the percentage of athletes who are successful per each country so that we can normalize the figures given the differences in total numbers. After looking at the dataset, we’ve identified that a number of rows have “NA” in regards to medals so it is a key point in our analysis that it is not a case of missing or messy data but rather the way that the information is noted. Additionally, we will create a variable called success rate that identifies which sports a country consistently performs well in. To ensure our analysis accounts for historical differences, we will segment our data by time periods rather than aggregating all years together. This will help us control for changes in Olympic participation, competitiveness, and geopolitical shifts. We will also track each country’s first Olympic appearance and compare medal rates across different eras. To effectively present our findings, we plan to create bar charts comparing medal rates across countries to highlight nations with the highest success rates, heatmaps showing country dominance in specific sports, line graphs tracking medal-winning performance over time to visualize historical trends, and stacked bar charts comparing medal rates across different time periods to highlight shifts in dominance."
+>>>>>>> 889af42a2938571882055352b295551bf2b6caef
+  },
+  {
+    "objectID": "presentation.html#quarto",
+    "href": "presentation.html#quarto",
+    "title": "Presentation title",
+    "section": "",
+    "text": "Quarto enables you to weave together content and executable code into a finished presentation. To learn more about Quarto presentations see https://quarto.org/docs/presentations/."
+  },
+  {
+    "objectID": "presentation.html#bullets",
+    "href": "presentation.html#bullets",
+    "title": "Presentation title",
+    "section": "Bullets",
+    "text": "Bullets\nWhen you click the Render button a document will be generated that includes:\n\nContent authored with markdown\nOutput from executable code"
+  },
+  {
+    "objectID": "presentation.html#code",
+    "href": "presentation.html#code",
+    "title": "Presentation title",
+    "section": "Code",
+    "text": "Code\nWhen you click the Render button a presentation will be generated that includes both content and the output of embedded code. You can embed code like this:\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Project title",
+    "section": "",
+    "text": "(1-2 paragraphs) Brief introduction to the dataset. You may repeat some of the information about the dataset provided in the introduction to the dataset on the TidyTuesday repository, paraphrasing on your own terms. Imagine that your project is a standalone document and the grader has no prior knowledge of the dataset."
+  },
+  {
+    "objectID": "index.html#introduction",
+    "href": "index.html#introduction",
+    "title": "Project title",
+    "section": "",
+    "text": "(1-2 paragraphs) Brief introduction to the dataset. You may repeat some of the information about the dataset provided in the introduction to the dataset on the TidyTuesday repository, paraphrasing on your own terms. Imagine that your project is a standalone document and the grader has no prior knowledge of the dataset."
+  },
+  {
+    "objectID": "index.html#question-1---update-title-to-relate-to-the-question-youre-answering",
+    "href": "index.html#question-1---update-title-to-relate-to-the-question-youre-answering",
+    "title": "Project title",
+    "section": "Question 1 <- Update title to relate to the question you’re answering",
+    "text": "Question 1 &lt;- Update title to relate to the question you’re answering\n\nIntroduction\n(1-2 paragraphs) Introduction to the question and what parts of the dataset are necessary to answer the question. Also discuss why you’re interested in this question.\n\n\nApproach\n(1-2 paragraphs) Describe what types of plots you are going to make to address your question. For each plot, provide a clear explanation as to why this plot (e.g. boxplot, barplot, histogram, etc.) is best for providing the information you are asking about. The two plots should be of different types, and at least one of the two plots needs to use either color mapping or facets.\n\n\nAnalysis\n(2-3 code blocks, 2 figures, text/code comments as needed) In this section, provide the code that generates your plots. Use scale functions to provide nice axis labels and guides. You are welcome to use theme functions to customize the appearance of your plot, but you are not required to do so. All plots must be made with ggplot2. Do not use base R or lattice plotting functions.\n\n\nDiscussion\n(1-3 paragraphs) In the Discussion section, interpret the results of your analysis. Identify any trends revealed (or not revealed) by the plots. Speculate about why the data looks the way it does."
+  },
+  {
+    "objectID": "index.html#question-2---update-title-to-relate-to-the-question-youre-answering",
+    "href": "index.html#question-2---update-title-to-relate-to-the-question-youre-answering",
+    "title": "Project title",
+    "section": "Question 2 <- Update title to relate to the question you’re answering",
+    "text": "Question 2 &lt;- Update title to relate to the question you’re answering\n\nIntroduction\n(1-2 paragraphs) Introduction to the question and what parts of the dataset are necessary to answer the question. Also discuss why you’re interested in this question.\n\n\nApproach\n(1-2 paragraphs) Describe what types of plots you are going to make to address your question. For each plot, provide a clear explanation as to why this plot (e.g. boxplot, barplot, histogram, etc.) is best for providing the information you are asking about. The two plots should be of different types, and at least one of the two plots needs to use either color mapping or facets.\n\n\nAnalysis\n(2-3 code blocks, 2 figures, text/code comments as needed) In this section, provide the code that generates your plots. Use scale functions to provide nice axis labels and guides. You are welcome to use theme functions to customize the appearance of your plot, but you are not required to do so. All plots must be made with ggplot2. Do not use base R or lattice plotting functions.\n\n\nDiscussion\n(1-3 paragraphs) In the Discussion section, interpret the results of your analysis. Identify any trends revealed (or not revealed) by the plots. Speculate about why the data looks the way it does."
+  },
+  {
+    "objectID": "index.html#presentation",
+    "href": "index.html#presentation",
+    "title": "Project title",
+    "section": "Presentation",
+    "text": "Presentation\nOur presentation can be found here."
+  },
+  {
+    "objectID": "index.html#data",
+    "href": "index.html#data",
+    "title": "Project title",
+    "section": "Data",
+    "text": "Data\nInclude a citation for your data here. See http://libraryguides.vu.edu.au/c.php?g=386501&p=4347840 for guidance on proper citation for datasets. If you got your data off the web, make sure to note the retrieval date."
+  },
+  {
+    "objectID": "index.html#references",
+    "href": "index.html#references",
+    "title": "Project title",
+    "section": "References",
+    "text": "References\nList any references here. You should, at a minimum, list your data source."
+  },
+  {
+    "objectID": "presentation.html",
+    "href": "presentation.html",
+    "title": "Presentation title",
+    "section": "",
+    "text": "Quarto enables you to weave together content and executable code into a finished presentation. To learn more about Quarto presentations see https://quarto.org/docs/presentations/."
+  }
+]
